@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Visitor QR Code</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;text-align:center;padding:30px;color:#14365c}
+  #qr{display:inline-block;padding:20px;background:#fff}
+  button{padding:12px 24px;font-size:16px;margin-top:20px}
+  @media print{button{display:none}}
+</style>
+</head>
+<body>
+  <h1>Visitor Registration</h1>
+  <h3>Scan the QR code to register your visit</h3>
+  <div id="qr"></div><br>
+  <button onclick="window.print()">Print</button>
+  <script>
+    new QRCode(document.getElementById('qr'), { text: new URL('./', location.href).href, width: 300, height: 300 });
+  </script>
+</body>
+</html>
